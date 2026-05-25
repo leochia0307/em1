@@ -23,12 +23,12 @@ public class EmployeeRestController {
      * 1. 查詢員工列表（支援進階分頁與預設值）
      * 測試網址：GET http://localhost:8080/api/v1/emps?page=0&size=2
      * @param page 當前頁碼（從 0 開始算，預設為第 0 頁）
-     * @param size 每頁顯示幾筆（預設為 10 筆）
+     * @param size 每頁顯示幾筆（預設為 5 筆）
      */
     @GetMapping("/emps")
     public Page<Employee> getAllEmployees(
             @RequestParam(value = "page", defaultValue = "0") int page,
-            @RequestParam(value = "size", defaultValue = "5") int size) {
+            @RequestParam(value = "size", defaultValue = "3") int size) {
 
         // 🟢 將前端傳來的參數封裝成 JPA 專用的 Pageable 物件
         Pageable pageable = PageRequest.of(page, size);

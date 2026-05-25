@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="">
+	<meta name="author" content="">
+
+	<title>員工管理系統 - 後台首頁</title>
+	<!-- Bootstrap 核心 CSS -->
+	<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+	<!-- 自訂樣式 -->
+	<link th:href="@{/css/dashboard.css}" rel="stylesheet">
+
+	<style type="text/css">
+		/* Chart.js 渲染動畫防閃爍 */
+		@-webkit-keyframes chartjs-render-animation { from { opacity: 0.99 } to { opacity: 1 } }
+		@keyframes chartjs-render-animation { from { opacity: 0.99 } to { opacity: 1 } }
+		.chartjs-render-monitor {
+			-webkit-animation: chartjs-render-animation 0.001s;
+			animation: chartjs-render-animation 0.001s;
+		}
+	</style>
+</head>
+
+<body>
+<!-- 頂部導航欄組件 -->
+<div th:replace="~{commons/common::topBar}"></div>
+
+<div class="container-fluid">
+	<div class="row">
+
+		<!-- 側邊欄組件 (帶入 active 參數讓員工管理高亮) -->
+		<div th:replace="~{commons/common::sideBar(active='list.html')}"></div>
+
+		<main role="main" class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4">
+			<h2>員工列表</h2>
+
+			<!-- 對應 Controller 的 @GetMapping("/emp") -->
+			<a class="btn btn-sm btn-success" th:href="@{/emp}">新增員工</a>
+
+			<div class="table-responsive" style="margin-top: 15px;">
+				<table class="table table-striped table-sm">
+					<thead>
+					<tr>
+						<th>員工編號 (ID)</th>
+						<th>姓名</th>
+						<th>電子信箱</th>
+						<th>性別</th>
+						<th>所屬部門</th>
+						<th>出生日期</th>
+						<th>功能操作</th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr th:each="emp:${emps}">
+						<td th:text="${emp.id}"></td>
+						<td th:text="${emp.lastName}"></td>
+						<td th:text="${emp.email}"></td>
+						<!-- 性別判斷（1為男，0或其他為女） -->
+						<td th:text="${emp.gender == 1 ? '男' : '女'}"></td>
+
+						<!-- 優化：直接取得關聯部門名稱，若實體內只有 departmentId，請改為 ${emp.departmentId} -->
+						<td th:text="${emp.department != null ? emp.department.departmentName : '未分配'}"></td>
+
+						<!-- 日期格式化 -->
+						<td th:text="${#dates.format(emp.birthday, 'yyyy-MM-dd')}"></td>
+						<td>
+							<!-- 🟢 修正：符合後端 RESTful 路由 @GetMapping("/emp/{id}") -->
+							<a class="btn btn-sm btn-primary" th:href="@{/emp/{id}(id=${emp.id})}">編輯</a>
+							<!-- 🟢 修正：符合後端 RESTful 路由 @GetMapping("/emp/delete/{id}") -->
+							<a class="btn btn-sm btn-danger" th:href="@{/emp/delete/{id}(id=${emp.id})}">刪除</a>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+		</main>
+	</div>
+</div>
+
+<!-- Bootstrap 核心 JavaScript -->
+<!-- 改用 th:src -->
+<script type="text/javascript" th:src="@{/js/jquery-3.2.1.slim.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/popper.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/bootstrap.min.js}"></script>
+
+<!-- 圖標組件 -->
+<script type="text/javascript" th:src="@{/js/feather.min.js}"></script>
+<script>
+	feather.replace()
+</script>
+
+</body>
+</html>

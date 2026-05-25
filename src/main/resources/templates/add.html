@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="">
+	<meta name="author" content="">
+
+	<title>員工管理系統 - 新增員工</title>
+	<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+	<link th:href="@{/css/dashboard.css}" rel="stylesheet">
+
+	<style type="text/css">
+		/* 防止 Chart.js 動態渲染閃爍 */
+		@-webkit-keyframes chartjs-render-animation { from { opacity: 0.99 } to { opacity: 1 } }
+		@keyframes chartjs-render-animation { from { opacity: 0.99 } to { opacity: 1 } }
+		.chartjs-render-monitor {
+			-webkit-animation: chartjs-render-animation 0.001s;
+			animation: chartjs-render-animation 0.001s;
+		}
+	</style>
+</head>
+
+<body>
+<div th:replace="~{commons/common::topBar}"></div>
+
+<div class="container-fluid">
+	<div class="row">
+
+		<div th:replace="~{commons/common::sideBar(active='list.html')}"></div>
+
+		<main role="main" class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4">
+			<h2>新增員工資料</h2>
+			<hr>
+
+			<form th:action="@{/emp}" method="post" style="max-width: 600px;">
+
+				<div class="form-group">
+					<label>員工姓名 (LastName)</label>
+					<input type="text" name="lastName" class="form-control" placeholder="請輸入員工姓名" required>
+				</div>
+
+				<div class="form-group">
+					<label>電子信箱 (Email)</label>
+					<input type="email" name="email" class="form-control" placeholder="example@leoh.com">
+				</div>
+
+				<div class="form-group">
+					<label>性別 (Gender)</label><br>
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="gender" value="1" id="genderMale">
+						<label class="form-check-label" for="genderMale">男</label>
+					</div>
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="gender" value="0" id="genderFemale" checked>
+						<label class="form-check-label" for="genderFemale">女</label>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label>所屬部門 (Department)</label>
+					<select class="form-control" name="department.id">
+						<option th:each="dpt:${dpts}" th:text="${dpt.departmentName}" th:value="${dpt.id}"></option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label>出生日期 (Birthday)</label>
+					<input type="date" name="birthday" class="form-control" required>
+				</div>
+
+				<button type="submit" class="btn btn-primary">確認添加</button>
+				<a th:href="@{/emps}" class="btn btn-secondary">取消返回</a>
+			</form>
+
+		</main>
+	</div>
+</div>
+
+<script type="text/javascript" th:src="@{/js/jquery-3.2.1.slim.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/popper.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/bootstrap.min.js}"></script>
+
+<script type="text/javascript" th:src="@{/js/feather.min.js}"></script>
+<script>
+	feather.replace()
+</script>
+
+</body>
+</html>

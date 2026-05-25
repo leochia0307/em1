@@ -1,0 +1,44 @@
+### 1. 測試：獲取所有員工列表 (GET)
+GET http://localhost:8080/api/v1/emps
+Accept: application/json
+
+###
+
+### 2. 測試：新增一位新員工 (POST)
+POST http://localhost:8080/api/v1/emp
+Content-Type: application/json
+
+{
+  "lastName": "阿土伯",
+  "email": "earth.uncle@gmail.com",
+  "gender": 1,
+  "birthday": "1965-05-20"
+}
+
+###
+
+### 3. 測試：查詢特定 ID 的員工 (GET)
+### (注意：請根據你資料庫實際有的 ID 修改最後的數字，例如 1 或 2)
+GET http://localhost:8080/api/v1/emp/3
+Accept: application/json
+
+###
+
+### 4. 測試：修改員工資料 (PUT)
+### (注意：必須帶上 id，JPA 才知道要修改哪一筆)
+PUT http://localhost:8080/api/v1/emp
+Content-Type: application/json
+
+{
+  "id": 4,
+  "lastName": "張三(已調職)",
+  "email": "zhangsan.update@gmail.com",
+  "gender": 1,
+  "birthday": "1990-01-01"
+}
+
+###
+
+### 5. 測試：刪除特定員工 (DELETE)
+### (注意：這會刪除該 ID 的資料，可以最後再測試)
+DELETE http://localhost:8080/api/v1/emp/2

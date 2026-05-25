@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface DepartmentRepository extends JpaRepository<Department, Integer> {
-    // 這裡什麼都不用寫，自動擁有 findAll(), findById(), save(), deleteById() 等功能！
+    // 自動擁有 findAll(), findById(), save(), deleteById() 等功能！
 }

@@ -23,7 +23,7 @@ public class DataInitializer {
                 Department d3 = deptRepo.save(new Department(null, "人事部"));
                 Department d4 = deptRepo.save(new Department(null, "財務部"));
 
-                // 2. 順便初始化一兩名員工，讓列表頁一開始就有東西看
+                // 2. 初始化兩名員工，讓列表頁一開始就有東西看
                 if (empRepo.count() == 0) {
                     empRepo.save(new Employee(null, "張三", "zhangsan@leoh.com", 1, d1, new Date()));
                     empRepo.save(new Employee(null, "李四", "lisi@leoh.com", 0, d2, new Date()));

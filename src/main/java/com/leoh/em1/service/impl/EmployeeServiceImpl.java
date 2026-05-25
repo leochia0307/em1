@@ -50,7 +50,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Page<Employee> getAll(Pageable pageable) {
-        // 🟢 關鍵實作：將分頁物件直接傳給 Repository
+        // 將分頁物件直接傳給 Repository
         // Spring Data JPA 會自動在幕後幫你拼接出 "LIMIT ?, ?" 的分頁 SQL 語句
         return employeeRepository.findAll(pageable);
     }

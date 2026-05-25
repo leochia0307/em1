@@ -14,7 +14,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 @AllArgsConstructor
 @Entity
 @Table(name = "employee")
-// 🟢 關鍵修正：加上這行，告訴 Jackson 轉 JSON 時，絕對不要去碰 Hibernate 的延遲載入代理屬性
+// 告訴 Jackson 轉 JSON 時，絕對不要去碰 Hibernate 的延遲載入代理屬性
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"})
 public class Employee {
 
@@ -29,13 +29,13 @@ public class Employee {
 
     private Integer gender; // 0: 女, 1: 男
 
-    // 🟢自動維護多對一的外鍵關係
+    // 自動維護多對一的外鍵關係
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
     private Department department;
 
-    // 🟢這裡可以在欄位直接給預設值，免去寫死在手動建構子裡的麻煩
-    @DateTimeFormat(pattern = "yyyy-MM-dd") // 🟢 加上這行，告訴 Spring 怎麼解析 HTML 的日期
+    // 直接給預設值，免去寫死在手動建構子裡的麻煩
+    @DateTimeFormat(pattern = "yyyy-MM-dd") // 告訴 Spring 怎麼解析 HTML 的日期
     @Temporal(TemporalType.DATE)
     private Date birthday = new Date();
 }

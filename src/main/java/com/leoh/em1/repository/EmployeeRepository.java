@@ -8,6 +8,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
-    // 同樣自動擁有完整的 CRUD 功能！
+    // 自動擁有完整的 CRUD 功能！
 
 }

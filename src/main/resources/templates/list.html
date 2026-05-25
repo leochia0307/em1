@@ -67,9 +67,9 @@
 						<!-- 日期格式化 -->
 						<td th:text="${#dates.format(emp.birthday, 'yyyy-MM-dd')}"></td>
 						<td>
-							<!-- 🟢 修正：符合後端 RESTful 路由 @GetMapping("/emp/{id}") -->
+							<!-- 符合後端 RESTful 路由 @GetMapping("/emp/{id}") -->
 							<a class="btn btn-sm btn-primary" th:href="@{/emp/{id}(id=${emp.id})}">編輯</a>
-							<!-- 🟢 修正：符合後端 RESTful 路由 @GetMapping("/emp/delete/{id}") -->
+							<!-- 符合後端 RESTful 路由 @GetMapping("/emp/delete/{id}") -->
 							<a class="btn btn-sm btn-danger" th:href="@{/emp/delete/{id}(id=${emp.id})}">刪除</a>
 						</td>
 					</tr>

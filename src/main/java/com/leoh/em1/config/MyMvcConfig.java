@@ -31,7 +31,7 @@ public class MyMvcConfig implements WebMvcConfigurer {
                         "/img/**",
                         "/error",
                         "/error404",
-                        "/api/v1/**" // 🟢 關鍵：放行所有 RESTful API，讓 api-test.http 可以直接訪問！
+                        "/api/v1/**" // 放行所有 RESTful API，讓 api-test.http 可以直接訪問！
                 );
     }
 }

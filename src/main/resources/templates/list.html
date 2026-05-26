@@ -61,7 +61,7 @@
 						<!-- 性別判斷（1為男，0或其他為女） -->
 						<td th:text="${emp.gender == 1 ? '男' : '女'}"></td>
 
-						<!-- 優化：直接取得關聯部門名稱，若實體內只有 departmentId，請改為 ${emp.departmentId} -->
+						<!-- 直接取得關聯部門名稱，若實體內只有 departmentId，則改為 ${emp.departmentId} -->
 						<td th:text="${emp.department != null ? emp.department.departmentName : '未分配'}"></td>
 
 						<!-- 日期格式化 -->

@@ -30,10 +30,10 @@ public class EmployeeRestController {
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "3") int size) {
 
-        // 🟢 將前端傳來的參數封裝成 JPA 專用的 Pageable 物件
+        // 將前端傳來的參數 page 和 size 封裝成 JPA 專用的 Pageable 物件，並傳給 Service
         Pageable pageable = PageRequest.of(page, size);
 
-        // 🟢 呼叫剛才加好分頁功能的老牌 Service
+        // 呼叫分頁功能的Service
         return employeeService.getAll(pageable);
     }
 
@@ -43,7 +43,7 @@ public class EmployeeRestController {
      */
     @GetMapping("/emp/{id}")
     public ResponseEntity<Employee> getEmployeeById(@PathVariable("id") Integer id) {
-        // 🟢 對應你 Service 裡定義的真正方法名 getEmployeeById
+        // 對應 Service 裡定義的真正方法名 getEmployeeById
         Employee employee = employeeService.getEmployeeById(id);
 
         if (employee != null) {
@@ -59,7 +59,7 @@ public class EmployeeRestController {
      */
     @PostMapping("/emp")
     public ResponseEntity<String> addEmployee(@RequestBody Employee employee) {
-        // 🟢 @RequestBody 用於接收前端傳來的標準 JSON 格式資料
+        // @RequestBody 用於接收前端傳來的標準 JSON 格式資料
         employeeService.save(employee);
         return ResponseEntity.status(HttpStatus.CREATED).body("員工新增成功！"); // 狀態碼 201 Created
     }
